@@ -1,0 +1,42 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 測試
+test_*.py
+*_test.py
+tests/
+.coverage
+htmlcov/
+
+# 日誌
+*.log
+logs/
+
+# 其他
+*.md
+*.txt
+!requirements.txt
+!build/requirements.txt
+.DS_Store 

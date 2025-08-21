@@ -1,0 +1,29 @@
+# Cursor Rules for OCR AI Service Project
+
+## 語言規則
+- Always respond in 繁體中文
+
+## 測試規則
+- 所有測試都必須在 Docker 中執行
+- 使用 `./app/run_all_tests_in_docker.sh` 執行完整測試套件
+- 測試包含：名片資料處理、正常對話流程、API 端點可用性
+- 測試結果會自動保存到 `app/test_results/` 目錄
+- 不需要每次說明 Docker 執行方式，直接執行即可
+
+## API 端點規則
+- `/custom_service` 端點支援名片資料處理
+- 名片資料格式：`message.card_data` 包含 name, email, company, phone
+- 收到名片資料後，狀態應推進到 Step 1，回傳個人化歡迎語
+- 狀態資訊包含：current_step, step_description, client_info, card_scan_status
+
+## 檔案結構規則
+- 測試腳本放在 `app/` 目錄
+- 測試結果保存在 `app/test_results/` 目錄
+- 使用 `.env` 檔案管理 API_URL 和 AUTH_TOKEN
+- Docker 腳本自動處理環境變數和結果複製
+
+## 除錯規則
+- 使用 `app/debug_card_data.py` 進行名片資料除錯
+- 使用 `app/test_card_fix.py` 驗證修正效果
+- 使用 `app/test_cosmetics_flow.py` 測試完整流程
+- 所有測試都整合在 `app/run_all_tests_in_docker.sh` 中 

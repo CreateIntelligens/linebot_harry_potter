@@ -1,0 +1,60 @@
+services:
+  harry-potter-qa:
+    build:
+      context: .
+      dockerfile: build/Dockerfile
+    container_name: harry-potter-qa
+    hostname: harry-potter-qa
+    restart: unless-stopped
+    volumes:
+      - ./app:/opt/app
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Taipei
+    ports:
+      - 4998:4999
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "5"
+    networks:
+      - ai_custom_srv
+    depends_on:
+      - psql-ocr-ai-srv
+
+  psql-ocr-ai-srv:
+    build: ./db_build
+    container_name: psql-ocr-ai-srv
+    hostname: psql-ocr-ai-srv
+    restart: always
+    ports:
+      - 0.0.0.0:5432:5432
+    volumes:
+      - ./db:/var/lib/postgresql/data
+      - ./db_build/SQL/ai-cus-srv.ddl.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      - PGDATA=/var/lib/postgresql/data
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgres-passwd
+      - POSTGRES_USER=ocraiuser
+      - POSTGRES_DB=ai_cus_srv
+      - PGTZ=Asia/Taipei
+      - TZ=Asia/Taipei
+    secrets:
+      - postgres-passwd
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "5"
+    networks:
+      - ai_custom_srv
+
+secrets:
+  postgres-passwd:
+    file: ./secrets/postgres-passwd
+
+networks:
+  ai_custom_srv:
+    name: ai_custom_srv
